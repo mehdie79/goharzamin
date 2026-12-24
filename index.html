@@ -61,28 +61,21 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--air);outline-offset
 .key i{display:inline-block;width:22px;height:6px;border-radius:3px;vertical-align:middle;margin-right:6px}
 </style>
 <style id="flowcss">
-.fb{pointer-events:auto;cursor:pointer;display:flex;align-items:center;gap:5px;font:700 12px/1.1 "IBM Plex Sans",system-ui,sans-serif;color:#15212b;background:rgba(255,255,255,.94);border-radius:99px;padding:2px 9px 2px 2px;box-shadow:0 1px 5px rgba(0,0,0,.28);white-space:nowrap}
-.fb i{font-style:normal;display:grid;place-items:center;width:21px;height:21px;border-radius:50%;color:#fff;background:var(--fc)}
-.fb:not(.sel):not(:hover){padding:2px}.fb:not(.sel):not(:hover) span{display:none}
-.fb.sel{outline:3px solid var(--fc);z-index:5}
-.vw.noflow .fb,.vw.noflow .fstat{display:none}
-.fstat{position:absolute;left:12px;top:10px;font-size:13px;line-height:1.4;background:rgba(255,255,255,.9);color:#15212b;padding:5px 10px;border-radius:8px;pointer-events:none;max-width:calc(100% - 24px)}
-.fstat b{font-weight:700}
-.fkey{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:10px 0 2px}
-.fkey i{display:inline-block;width:22px;height:9px;border-radius:5px;vertical-align:middle;margin-right:6px}
-.fsteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 4px}
-.fc{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;text-align:left;font-weight:400;font-size:14px;line-height:1.45;height:auto;padding:10px 12px 12px;border-radius:10px;border:1px solid var(--line);background:var(--sheet);color:var(--ink)}
-.fc[aria-pressed=true]{background:var(--sheet);color:var(--ink);border-color:var(--fc);box-shadow:0 0 0 2px var(--fc)}
-.fc .n{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;line-height:1.25}
-.fc .n i{flex:none;font-style:normal;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--fc);color:#fff;font-size:13px}
-.fc .fa{display:block;text-align:right;color:var(--mut);font-size:13.5px;margin:3px 0 6px}
-.fc .v{display:block;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}
-.fc .s{display:block;color:var(--mut)}
-.fc .w{display:block;margin-top:5px;font-weight:600}
-.fc .w.y{color:light-dark(#0b5bd3,#6fb0ff)}.fc .w.no{color:var(--mut);font-weight:400}
-@media(max-width:1000px){.fsteps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){.fsteps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:3px 3px 10px;margin-inline:-3px}.fc{flex:0 0 78%;scroll-snap-align:center}
-.vw .hint{display:none}.fstat{font-size:12px}}
+.fb{display:none;font:600 13px/1.1 "IBM Plex Sans",system-ui,sans-serif;color:#fff;background:var(--fc);border-radius:99px;padding:6px 12px;box-shadow:0 2px 10px rgba(0,0,0,.25);white-space:nowrap;pointer-events:none}
+.fb.sel{display:block}.vw.noflow .fb{display:none}
+.fsteps{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.fc{display:inline-flex;align-items:center;gap:8px;border-radius:99px;font-weight:600;font-size:14px;white-space:nowrap;flex:none}
+.fc i{width:10px;height:10px;border-radius:50%;background:var(--fc)}
+.fc[aria-pressed=true]{background:var(--fc);border-color:var(--fc);color:#fff}.fc[aria-pressed=true] i{background:#fff}
+.finfo{margin:12px 0 0;padding:16px 18px;border-radius:14px;background:var(--sheet);border:1px solid var(--line);max-width:640px}
+.finfo[hidden]{display:none!important}
+.fh{display:flex;justify-content:space-between;align-items:baseline;gap:16px}.fh b{font-size:17px;line-height:1.3}.fh span{display:block;color:var(--mut);font-size:14px}
+.finfo dl{display:flex;gap:36px;margin:14px 0 12px}.finfo dt{color:var(--mut);font-size:13px}.finfo dd{margin:0;font-size:21px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.finfo p{margin:0;font-size:15px}.finfo p.y{color:light-dark(#0b5bd3,#6fb0ff);font-weight:600}.finfo p.m{color:var(--mut);font-size:14px;margin-top:4px}
+.fkey{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:16px 0 0;color:var(--mut)}
+.fkey i{display:inline-block;width:20px;height:8px;border-radius:5px;vertical-align:middle;margin-right:7px}
+.fstat{margin:6px 0 10px;font-size:14px;color:var(--mut)}
+@media(max-width:700px){.fsteps{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-10px;padding:2px 10px}.fsteps::-webkit-scrollbar{display:none}}
 </style>
 <section id="model">
   <div class="in">
@@ -3996,32 +3989,33 @@ const ST=[
  ['prod','CO₂ beds, zeolite 13X','AC-103, AC-104','حذف دی‌اکسید کربن','2 barg','35 → 40 °C','Bed hot spot about 70 °C · CO₂ removed',0,'No water forms','',[T,2.42,-.42],[-1,2.5,-3.7],[-.4,1.65,-.35]],
  ['co2','Vacuum regeneration','VC-101, VC-102, S-102','احیا با خلأ','33 mmHg','36 °C','0.044 bar abs · beds stay at column temperature',1,'Dry inside the beds; water drops out after the pump in S-102','',[.72,.92,-.4],[.35,1.75,-2.9],[.65,.55,-.35]]];
 const host=wrap.parentNode,el=(t,c,h)=>{const e=document.createElement(t);e.className=c;if(h!=null)e.innerHTML=h;return e};
-const stat=el('div','fstat');wrap.appendChild(stat);
+const stat=el('p','fstat');
 const key=el('div','fkey',[['wet','Wet gas'],['dry','Dry gas (still has CO₂)'],['prod','Product gas, CO₂ removed'],['co2','CO₂ pulled out by vacuum'],['vap','Water vapour'],['water','Liquid water']].map(([k,n])=>`<span><i style="background:${COL[k]}"></i>${n}</span>`).join(''));
-const grid=el('div','fsteps'),cards=[],tags=[];
+const grid=el('div','fsteps'),info=el('div','finfo'),cards=[],tags=[];info.hidden=true;
 let goal=null,sel=-1;
 const pick=(i,scroll)=>{sel=sel===i?-1:i;cards.forEach((c,j)=>c.setAttribute('aria-pressed',j===sel));tags.forEach((c,j)=>c.classList.toggle('sel',j===sel));
- if(sel<0)return;document.getElementById('tgSpin').getAttribute('aria-pressed')==='true'&&document.getElementById('tgSpin').click();
+ if(sel<0){info.hidden=true;return}detail(i);document.getElementById('tgSpin').getAttribute('aria-pressed')==='true'&&document.getElementById('tgSpin').click();
  const s=ST[i],k=cam.aspect<1?.92:1,t=new V(...s[12]);t.y+=.1;const p=new V(...s[11]).sub(t).multiplyScalar(k).add(t);goal={p,t};
  document.querySelectorAll('[data-v]').forEach(q=>q.setAttribute('aria-pressed',false));
  if(scroll)grid.scrollTo({left:cards[i].offsetLeft-grid.offsetLeft-(grid.clientWidth-cards[i].offsetWidth)/2,behavior:'smooth'})};
-ST.forEach((s,i)=>{const [c,n,tag,fa,p,t,d,y,w,x,at]=s;
- const e=el('button','fc',`<span class="n"><i>${i+1}</i>${n}</span><span class="s">${tag}</span><span class="fa">${fa}</span><span class="v">${p} · ${t}</span><span class="s">${d}</span><span class="w ${y?'y':'no'}">${w}</span>${x?`<span class="s">${x}</span>`:''}`);
- e.type='button';e.style.setProperty('--fc',COL[c]);e.setAttribute('aria-pressed',false);e.onclick=()=>{pick(i);if(sel>=0&&wrap.getBoundingClientRect().top<-80)wrap.scrollIntoView({behavior:'smooth',block:'start'})};grid.appendChild(e);cards.push(e);
- const o=el('div','fb',`<i>${i+1}</i><span>${p} · ${t}</span>`);o.style.setProperty('--fc',COL[c]);o.onclick=()=>pick(i,true);const L=new Lab(o);L.position.set(...at);all.add(L);tags.push(o)});
-wrap.after(key,grid);
+const detail=i=>{const [c,n,tag,fa,p,t,d,y,w,x]=ST[i];info.hidden=false;info.style.setProperty('--fc',COL[c]);
+ info.innerHTML=`<div class="fh"><div><b>${n}</b><span>${tag}</span></div><b class="fa" lang="fa">${fa}</b></div><dl><div><dt>Pressure</dt><dd>${p}</dd></div><div><dt>Temperature</dt><dd>${t}</dd></div></dl><p class="${y?'y':''}">${w}</p><p class="m">${d}${x?'<br>'+x:''}</p>`};
+ST.forEach((s,i)=>{const c=s[0],n=s[1].split(',')[0],e=el('button','fc',`<i></i>${n}`);
+ e.type='button';e.style.setProperty('--fc',COL[c]);e.setAttribute('aria-pressed',false);e.onclick=()=>{pick(i,true);if(sel>=0&&wrap.getBoundingClientRect().top<-160)wrap.scrollIntoView({behavior:'smooth',block:'start'})};grid.appendChild(e);cards.push(e);
+ const o=el('div','fb',n);o.style.setProperty('--fc',COL[c]);const L=new Lab(o);L.position.set(...s[10]);all.add(L);tags.push(o)});
+wrap.after(grid,info,key,stat);
 wrap.addEventListener('pointerdown',()=>{goal=null},true);
 document.querySelectorAll('[data-v]').forEach(q=>q.addEventListener('click',()=>{goal=null;if(sel>=0)pick(sel)}));
 
 /* ---- on / off ---- */
 const btn=document.getElementById('tgFlow'),air=document.getElementById('tgAir');let on=false,airWas=true;
-const set=v=>{on=v;all.visible=v;shell(v);wrap.classList.toggle('noflow',!v);key.style.display=grid.style.display=v?'':'none';btn.setAttribute('aria-pressed',v);
+const set=v=>{on=v;all.visible=v;shell(v);wrap.classList.toggle('noflow',!v);for(const q of [key,grid,info,stat])q.style.display=v?'':'none';btn.setAttribute('aria-pressed',v);
  const cur=air.getAttribute('aria-pressed')==='true';if(v){airWas=cur;if(cur)air.click()}else if(airWas&&!cur)air.click()};
 btn.onclick=()=>set(!on);
 const HALF=16;let shown=-1,faint=false;
 window.__flowTick=(ms,selected)=>{if(!on)return;const t=still?6:(window.__flowT??ms/1000);
  half=Math.floor(t/HALF)%2;prog=fr(t/HALF);cyc.forEach((g,i)=>g.visible=i===half);
- if(shown!==half){shown=half;stat.innerHTML=half?'<b>Cleaning gas:</b> AC-102, AC-104<br><b>Under vacuum:</b> AC-101, AC-103':'<b>Cleaning gas:</b> AC-101, AC-103<br><b>Under vacuum:</b> AC-102, AC-104'}
+ if(shown!==half){shown=half;stat.innerHTML=half?'Now cleaning gas: AC-102 and AC-104. Under vacuum: AC-101 and AC-103.':'Now cleaning gas: AC-101 and AC-103. Under vacuum: AC-102 and AC-104.'}
  for(const k in fluid)fluid[k].t.offset.y=-fr(t*fluid[k].v*.4);
  for(const v of beds){const f=v.side===half?.12+prog*.6:.72-prog*.6,h=v.h*f;v.L.scale.y=h;v.L.position.y=v.hi-h/2}
  for(const e of parts)e.fn(e,t);
