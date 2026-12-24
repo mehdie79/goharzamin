@@ -72,10 +72,12 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--air);outline-offset
 .fh{display:flex;justify-content:space-between;align-items:baseline;gap:16px}.fh b{font-size:17px;line-height:1.3}.fh span{display:block;color:var(--mut);font-size:14px}
 .finfo dl{display:flex;gap:36px;margin:14px 0 12px}.finfo dt{color:var(--mut);font-size:13px}.finfo dd{margin:0;font-size:21px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .finfo p{margin:0;font-size:15px}.finfo p.y{color:light-dark(#0b5bd3,#6fb0ff);font-weight:600}.finfo p.m{color:var(--mut);font-size:14px;margin-top:4px}
-.fkey{display:grid;grid-template-columns:repeat(6,auto);justify-content:space-between;gap:10px 16px;margin:14px 0 0;font-size:14px;line-height:1.35}
+.frow{display:flex;gap:16px;align-items:stretch}.frow .vw{flex:1 1 0}
+.fkey{flex:0 0 250px;display:flex;flex-direction:column;justify-content:space-evenly;gap:10px;font-size:14px;line-height:1.35;border:1px solid var(--line);border-radius:12px;background:var(--sheet);padding:14px 16px}
+.fkey h2{font:700 16px/1.3 "IBM Plex Sans",system-ui,sans-serif;margin:0;display:flex;justify-content:space-between;gap:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}.fkey h2 b{font-size:16px}
 .fkey div{display:flex;gap:9px;align-items:flex-start}.fkey i{flex:none;width:16px;height:16px;border-radius:50%;margin-top:2px}
 .fkey b{display:block;font-weight:600;font-size:14.5px;text-align:left}
-@media(max-width:1100px){.fkey{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.fkey{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:759px){.frow{display:block}.fkey{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;margin-top:12px;padding:14px}.fkey h2{grid-column:1/-1}}
 .fkey em{display:block;font-style:normal;color:var(--mut);font-size:13px;margin-top:1px}
 .fstat{margin:6px 0 10px;font-size:14px;color:var(--mut)}
 @media(max-width:700px){.fsteps{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-10px;padding:2px 10px}.fsteps::-webkit-scrollbar{display:none}}
@@ -4018,7 +4020,7 @@ const detail=i=>{const [c,n,tag,fa,p,t,d,y,w,x]=ST[i];info.hidden=false;info.sty
 ST.forEach((s,i)=>{const c=s[0],n=s[1].split(',')[0],e=el('button','fc',`<i></i>${n}`);
  e.type='button';e.style.setProperty('--fc',COL[c]);e.setAttribute('aria-pressed',false);e.onclick=()=>{pick(i,true);if(sel>=0&&wrap.getBoundingClientRect().top<-160)wrap.scrollIntoView({behavior:'smooth',block:'start'})};grid.appendChild(e);cards.push(e);
  const o=el('div','fb',n);o.style.setProperty('--fc',COL[c]);const L=new Lab(o);L.position.set(...s[10]);all.add(L);tags.push(o)});
-wrap.after(key,grid,info,stat);
+const row=el('div','frow');wrap.before(row);row.append(wrap,key);key.insertAdjacentHTML('afterbegin','<h2>Colour guide<b class="fa" lang="fa">راهنمای رنگ‌ها</b></h2>');row.after(grid,info,stat);
 wrap.addEventListener('pointerdown',()=>{goal=null},true);
 document.querySelectorAll('[data-v]').forEach(q=>q.addEventListener('click',()=>{goal=null;if(sel>=0)pick(sel)}));
 
