@@ -3908,6 +3908,13 @@ const line=(re)=>window.PIPES.find(p=>re.test(p.name||'')&&!p.hose).pts;
 tube([[2.6,.85,.2],[2.05,.85,.2],[2.05,1.02,.2],[2.05,1.02,.06]],'wet');
 tube([[2,.96,-.1],[1.55,.96,-.1],[1.55,1.45,-.1],[1.55,1.45,-.62],[.2,1.45,-.62],[.2,1.03,-.62],[.2,1.03,.35],[.34,1.03,.35]],'wet');
 tube([[.45,2.01,.35],[.45,2.22,.35],[.45,2.22,.62],[.45,S,.62],[b,S,.62]],'wet');
+/* PS-101 inside (schematic): compressor, cooling coil, water trap */
+tube([[2.05,1.02,.05],[2.05,1.02,-.02],[2.05,.86,-.02],[2.28,.86,-.02]],'wet');
+tube([[2.34,.9,-.02],[2.34,1.2,-.02],[2.34,1.2,-.56],[2.34,1.12,-.56],[2.34,1.12,-.12],[2.34,1.04,-.12],[2.34,1.04,-.56],[2.34,.96,-.56],[2.34,.96,-.4],[2.18,.96,-.4]],'wet');
+tube([[2.13,1.07,-.4],[2.13,1.15,-.4],[2.13,1.15,-.1],[2.13,.96,-.1],[2,.96,-.1]],'wet');
+{const k=new Std({color:0x2b333b,roughness:.5,metalness:.4}),m=new Mesh(new Cyl(.055,.055,.15,24),k);m.rotation.z=Math.PI/2;m.position.set(2.34,.86,-.02);all.add(m);
+ const g=new Mesh(new Cyl(.062,.062,.3,28),new Std({color:'#dbe6ec',transparent:true,opacity:.3,roughness:.15,depthWrite:false}));g.position.set(2.13,.92,-.4);all.add(g);
+ for(const y of[.77,1.07]){const c=new Mesh(new Cyl(.066,.066,.012,28),mats.flg);c.position.set(2.13,y,-.4);all.add(c)}}
 /* ---- the two beds of each stage swap duty ---- */
 [[a,b],[b,a]].forEach(([on,off],i)=>{const g=cyc[i];
  if(on===a)tube([[b,S,.62],[a,S,.62],[a,S,z1],[a,2.005,z1]],'wet',g);else tube([[b,S,.62],[b,S,z1],[b,2.005,z1]],'wet',g);
@@ -3926,6 +3933,8 @@ tube([[b,B,-.6],[.93,B,-.6],[.93,B,-.52],[.93,.39,-.52]],'co2');
 tube(line(/^VC-102 .*CV-103/),'co2');
 /* ---- water ---- */
 tube([[.45,.53,.35],[.45,.3,.35]],'water');
+tube([[2.13,.77,-.4],[2.13,.725,-.4],[2.13,.725,-.25],[2.03,.72,-.25]],'water',all,.0135);
+tube(line(/^PS-101 AD-101 \u2192 TK-101/),'water',all,.0125);
 tube(line(/^AD-102 \u2192 TK-101/),'water',all,.0115);
 tube(line(/^S-102 \u2192 AD-103/),'water',all,.0115);
 tube([[.62,.29,-.25],[.62,.2,-.25]],'water',all,.013);
@@ -3937,7 +3946,7 @@ for(const [tk,p,cv,vc] of [['TK-102','P-101','CV-110','VC-101'],['TK-103','P-102
 const wat=new Std({color:'#0a63ff',emissive:'#0a4fd0',emissiveIntensity:.35,roughness:.12,transparent:true,opacity:.86});
 const pool=(x,z,r,y,h)=>{const m=new Mesh(new Cyl(r,r,1,32),wat);m.position.set(x,y+h/2,z);m.scale.y=h;m.userData.y=y;all.add(m);return m};
 const tank={};for(const t of sk.tk)tank[t.t]=pool(t.x/1e3,t.z/1e3,t.d/2e3*.95,.108,t.h/1e3*.6);
-const sump=pool(.45,.35,.1,.668,.13),sump2=pool(.62,-.25,.054,.305,.09);
+const sump=pool(.45,.35,.1,.668,.13),sump2=pool(.62,-.25,.054,.305,.09),sump3=pool(2.13,-.4,.056,.778,.11);
 
 /* ---- beds: beads, plus the loaded part that grows downward while adsorbing ---- */
 const bead=(c1,c2)=>{const c=document.createElement('canvas');c.width=c.height=128;const q=c.getContext('2d');q.fillStyle=c1;q.fillRect(0,0,128,128);for(let y=0;y<16;y++)for(let x=0;x<16;x++){q.fillStyle=(x*7+y*13)%5<2?c2:mix('#ffffff',c1.length===7?c1:'#cccccc',.55);q.beginPath();q.arc(x*8+(y%2?4:0),y*8+4,3.4,0,7);q.fill()}const t=new Tex(c);t.colorSpace=sRGB;t.wrapS=t.wrapT=Rep;return t};
@@ -3957,9 +3966,11 @@ for(const v of beds)add(v.s2?26:16,P('wet'),v.s2?.017:.0125,(e,t)=>{const on=v.s
  e.m.material=P(on?(v.s2?(gone?'prod':'dry'):(gone?'dry':'wet')):v.s2?'co2':'vap')});
 /* S-101: gas turns up, water falls */
 add(18,P('wet'),.013,(e,t)=>{const k=fr(e.q+t*.25),R=.03+.05*fr(e.q*7);e.m.position.set(.45+Math.cos(e.o+t)*R,1.03+k*.88,.35+Math.sin(e.o+t)*R)});
-add(26,P('water'),.0115,(e,t)=>{const k=fr(e.q+t*.55),R=.085*Math.sqrt(fr(e.q*5));e.m.position.set(.45+Math.cos(e.o)*R,1.12-k*k*.34,.35+Math.sin(e.o)*R);e.m.scale.set(.0095,.015,.0095)});
+add(9,P('water'),.0115,(e,t)=>{const k=fr(e.q+t*.55),R=.085*Math.sqrt(fr(e.q*5));e.m.position.set(.45+Math.cos(e.o)*R,1.12-k*k*.34,.35+Math.sin(e.o)*R);e.m.scale.set(.0095,.015,.0095)});
 /* C-101: first drops appear while the gas cools */
-add(16,P('water'),.0085,(e,t)=>{const k=fr(e.q+t*.18);e.m.position.set(.69-k*.36,1.41+.012*Math.sin(e.o),-.62+.03*Math.sin(e.o*3));e.m.scale.setScalar(.0025+.0085*k)});
+add(6,P('water'),.0085,(e,t)=>{const k=fr(e.q+t*.18);e.m.position.set(.69-k*.36,1.41+.012*Math.sin(e.o),-.62+.03*Math.sin(e.o*3));e.m.scale.setScalar(.0025+.0085*k)});
+/* PS-101 trap: most of the water falls here */
+add(24,P('water'),.009,(e,t)=>{const k=fr(e.q+t*.65),R=.05*Math.sqrt(fr(e.q*5));e.m.position.set(2.13+Math.cos(e.o)*R,1.02-k*k*.15,-.4+Math.sin(e.o)*R);e.m.scale.set(.008,.0125,.008)});
 /* S-102 on the vacuum side */
 add(12,P('water'),.0075,(e,t)=>{const k=fr(e.q+t*.6),R=.036*Math.sqrt(fr(e.q*5));e.m.position.set(.62+Math.cos(e.o)*R,.66-k*k*.27,-.25+Math.sin(e.o)*R)});
 add(8,P('vap'),.008,(e,t)=>{const k=fr(e.q+t*.4);e.m.position.set(.62+Math.cos(e.o)*.04,.42+k*.33,-.25+Math.sin(e.o)*.04)});
@@ -3971,18 +3982,20 @@ if(!burner)puff('prod',10,[-1.2,.42,.6],[-.6,.1,0],.055);
 
 /* ---- see-through shells while the flow is on ---- */
 const ves=mats.ves,glass=new Std({color:'#dbe6ec',transparent:true,opacity:.3,roughness:.15,depthWrite:false});
-const shells=[],cond=[];root.traverse(m=>{if(!m.isMesh)return;if(m.material===ves&&/^(AC-|S-101)/.test(m.userData.tag||''))shells.push(m);
- if(m.userData.tag==='C-101'&&m.material===mats.ss&&m.geometry.parameters.radiusTop>.06)cond.push([m,m.material])});
+const shells=[],cond=[];const psg=new Std({color:'#f2f6f8',transparent:true,opacity:.24,roughness:.25,depthWrite:false});root.traverse(m=>{if(!m.isMesh)return;if(m.material===ves&&/^(AC-|S-101)/.test(m.userData.tag||''))shells.push(m);
+ if(m.userData.tag==='C-101'&&m.material===mats.ss&&m.geometry.parameters.radiusTop>.06)cond.push([m,m.material]);
+ if(m.userData.tag==='PS-101'&&m.material===mats.white&&m.geometry.parameters.depth>.5)cond.push([m,m.material,psg])});
 const vglass=new Std({color:'#e6edf0',transparent:true,opacity:.2,roughness:.2,depthWrite:false,side:Fe});
-const shell=on=>{shells.forEach(m=>{m.material=on?vglass:ves;m.castShadow=!on;m.renderOrder=on?3:0});cond.forEach(([m,o])=>m.material=on?glass:o);mats.tank.opacity=on?.3:.8;mats.tank.depthWrite=!on};
+const shell=on=>{shells.forEach(m=>{m.material=on?vglass:ves;m.castShadow=!on;m.renderOrder=on?3:0});cond.forEach(([m,o,g])=>{m.material=on?(g||glass):o;m.renderOrder=on?3:0});mats.tank.opacity=on?.3:.8;mats.tank.depthWrite=!on};
 
 /* ---- steps ---- */
 const comp='H\u2082 46 \u00b7 CO 26 \u00b7 CO\u2082 18 \u00b7 CH\u2084 3 \u00b7 N\u2082 2 \u00b7 H\u2082O 5 %';
 const ST=[
  ['wet','Feed gas inlet','STR-101, GF-101','ورودی گاز','0.2 barg','36 °C','1.213 bar abs · saturated gas',0,'Only fine mist, caught in GF-101',comp,[2.42,.98,.2],[4.5,1.9,1.5],[2.1,.95,.1]],
  ['wet','Compressor','PS-101, one stage, n ≈ 1.27','فشارافزایی','4 barg','145 °C','5.013 bar abs · superheated (137–156 °C)',0,'No water forms','',[2.225,1.42,-.3],[4.5,2.1,-1.7],[2.1,1.05,-.2]],
- ['water','Cooler and first separator','C-101, S-101','کولر و جداکننده آب','4 barg','36 °C','5.013 bar abs · gas + liquid water',1,'Water forms: about 0.32 kg/h, 77% of the water in the feed → TK-101','Gas leaves with 1.185% H₂O',[.45,1.36,.35],[1.5,1.75,2.7],[.4,1.05,.05]],
+ ['water','Cooler and water drain','PS-101, AD-101','خنک‌کاری و تخلیه آب','4 barg','36 °C','5.013 bar abs · gas + liquid water',1,'Most of the water leaves here: up to about 0.32 kg/h, 77% of the water in the feed → TK-101','Gas leaves with 1.185% H₂O',[2.2,1.4,-.1],[2.1,2.15,-1.8],[2.13,.9,-.33]],
  ['wet','Regulator and rotameter','PR-101, RM-101','رگولاتور و روتامتر','2.5 barg','35 °C','3.513 bar abs · RH about 74%',0,'No water forms','',[1.55,1.27,-.1],[.75,2.1,-2.7],[1.5,1.15,-.1]],
+ ['water','Condenser and separator','C-101, S-101, AD-102','کندانسور و جداکننده','2.5 barg','35 °C','3.513 bar abs',1,'Catches water still left in the gas → TK-101','The amount depends on how well PS-101 cools and drains',[.45,1.36,.35],[1.5,1.75,2.7],[.4,1.05,.05]],
  ['wet','Mass flow controller','MFC-101','کنترل دبی','2 barg','35 °C','3.013 bar abs · RH about 64% · 10 Nm³/h',0,'No water forms','',[.45,2.4,.35],[1.6,2.8,2.6],[.35,2.05,.35]],
  ['dry','Drying beds, zeolite 4A','AC-101, AC-102','حذف رطوبت','2 barg','35 → 40 °C','Bed hot spot about 60 °C · dry gas out',0,'No liquid: vapour is adsorbed, 0.095 kg/h','',[T,1.72,.52],[-.35,1.9,3.5],[-.4,1.4,.3]],
  ['prod','CO₂ beds, zeolite 13X','AC-103, AC-104','حذف دی‌اکسید کربن','2 barg','35 → 40 °C','Bed hot spot about 70 °C · CO₂ removed',0,'No water forms','',[T,2.42,-.42],[-1,2.5,-3.7],[-.4,1.65,-.35]],
@@ -4019,7 +4032,7 @@ window.__flowTick=(ms,selected)=>{if(!on)return;const t=still?6:(window.__flowT?
  for(const v of beds){const f=v.side===half?.12+prog*.6:.72-prog*.6,h=v.h*f;v.L.scale.y=h;v.L.position.y=v.hi-h/2}
  for(const e of parts)e.fn(e,t);
  const lvl=(m,h)=>{m.scale.y=h;m.position.y=m.userData.y+h/2};
- lvl(tank['TK-101'],.12+.26*fr(t/120));lvl(sump,.125+.02*Math.sin(t*.8));lvl(sump2,.08+.015*Math.sin(t*1.1));
+ lvl(tank['TK-101'],.12+.26*fr(t/120));lvl(sump,.06+.01*Math.sin(t*.8));lvl(sump3,.1+.02*Math.sin(t*.9));lvl(sump2,.08+.015*Math.sin(t*1.1));
  const f=!!selected;if(f!==faint){faint=f;for(const k in fluid){const m=fluid[k].m;m.transparent=f;m.opacity=f?.18:1;m.depthWrite=!f;m.needsUpdate=true}}
  if(goal){const q=still?1:.085;cam.position.lerp(goal.p,q);ctl.target.lerp(goal.t,q);if(cam.position.distanceTo(goal.p)<.01)goal=null}};
 set(true);window.__flow={set,pick,ST};
