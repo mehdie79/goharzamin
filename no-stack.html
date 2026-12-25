@@ -63,14 +63,21 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--air);outline-offset
 <style id="flowcss">
 .fb{display:none;font:600 13px/1.1 "IBM Plex Sans",system-ui,sans-serif;color:#fff;background:var(--fc);border-radius:99px;padding:6px 12px;box-shadow:0 2px 10px rgba(0,0,0,.25);white-space:nowrap;pointer-events:none}
 .fb.sel{display:block}.vw.noflow .fb{display:none}
-.tools .bi,#tgFlow{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:auto;min-height:46px;padding:6px 13px;border-radius:9px;line-height:1.25;text-decoration:none}
-.tools .bi b,#tgFlow b,.fc b{display:block;font-weight:700;font-size:14.5px}.tools .bi small,#tgFlow small,.fc small{display:block;font-weight:500;font-size:12px;opacity:.75}
-.tools a.bi{background:#1f6feb;color:#fff}.tools a.bi small,#tgFlow small{opacity:.92}
-.tools .seg{display:inline-flex;border:2px solid #14212c;border-radius:11px;overflow:hidden;flex:none}.tools .seg button.bi{border:0;border-radius:0;min-height:44px;padding:4px 20px;background:var(--bg);color:var(--ink)}.tools .seg button.bi[aria-pressed=true]{background:#6b2fd1;color:#fff}.tools .seg b{font-size:16px}
-#v2{display:none;width:100%;height:max(560px,calc(100vh - 190px));border:0;border-radius:12px;background:#edf2f5}
-.m2d>*:not(.tools):not(#v2):not(style){display:none!important}.m2d>#v2{display:block}.m2d .tools>button{display:none!important}
-@media(max-width:759px){#v2{height:72vh;min-height:470px}}@media(max-height:500px){#v2{height:96vh;min-height:0}}
-#tgFlow{background:#0f7a3d;border-color:#0f7a3d;color:#fff;padding-inline:20px}#tgFlow b{font-size:16px}#tgFlow[aria-pressed=true]{background:#b3261e;border-color:#b3261e}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 12px}.tg{display:flex;gap:8px}
+.tools .bi,#tgFlow{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;height:48px;min-height:0;min-width:0;margin:0;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);line-height:1.2;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.tools .bi b,#tgFlow b,.fc b{display:block;font-weight:700;font-size:14.5px}.tools .bi small,#tgFlow small,.fc small{display:block;font-weight:500;font-size:11.5px;opacity:.75}
+.tools .bi[aria-pressed=true]{background:#14212c;border-color:#14212c;color:#fff}
+.tools .seg,.tg.views{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.tools .seg .bi,.tg.views .bi{height:46px;border:0;border-radius:0}.tools .seg .bi+.bi,.tg.views .bi+.bi{border-left:1px solid var(--line)}
+.tools .seg{border:2px solid #6b2fd1}.tools .seg .bi{height:44px;padding:0 22px}.tools .seg .bi[aria-pressed=true]{background:#6b2fd1;color:#fff}.tools .seg b{font-size:16px}
+#tgFlow{background:#0f7a3d;border-color:#0f7a3d;color:#fff;min-width:128px}#tgFlow b{font-size:15.5px}#tgFlow small{opacity:.9}#tgFlow[aria-pressed=true]{background:#b3261e;border-color:#b3261e}
+.tools a.bi{border-color:#1f6feb;color:light-dark(#1a5fd0,#8ab8ff)}.tools a.bi small{opacity:.9}
+.tools :focus-visible{outline:3px solid #1f6feb;outline-offset:-3px}
+#v2{display:none;width:100%;height:max(560px,calc(100vh - 170px));border:0;border-radius:12px;background:#edf2f5}
+.m2d>*:not(.tools):not(#v2):not(style){display:none!important}.m2d>#v2{display:block}.m2d .views,.m2d #tgFlow,.m2d #tgAir,.m2d #tgSpin{display:none!important}
+@media(max-width:759px){.tools{flex-direction:column;flex-wrap:nowrap;gap:8px;margin:10px 0}.tg.main,.tg.opts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.tg.main{gap:8px}.tools .bi,.tools .seg .bi,#tgFlow{padding:0 4px;min-width:0}.tools .bi b{font-size:13.5px}.tools .seg b,#tgFlow b{font-size:15.5px}
+header p,.hdrhint{display:none!important}#v2{height:74vh;height:74dvh;min-height:440px}}
+@media(max-height:500px) and (orientation:landscape){.hdrhint{display:none!important}.tools{flex-direction:row;flex-wrap:wrap;gap:8px;margin:8px 0}.tg.main,.tg.opts{display:flex}.tools .bi,#tgFlow{height:42px;padding:0 9px}.tools .seg .bi{height:38px;padding:0 14px}.tg.views .bi{height:40px;padding:0 8px}#tgFlow{min-width:104px}#v2{height:96vh;height:96dvh;min-height:0}}
 .fsteps{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
 .fc{display:inline-flex;align-items:center;gap:8px;border-radius:12px;height:auto;padding:7px 14px;text-align:left;line-height:1.25;white-space:nowrap;flex:none}
 .fc i{width:10px;height:10px;border-radius:50%;background:var(--fc)}
@@ -98,7 +105,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--air);outline-offset
     
     
     <div class="tools" role="toolbar" aria-label="3D view">
-      <div class="seg" role="group" aria-label="3D or 2D" data-src="2d-no-stack.html?embed=1&amp;v=1224b"><button id="m3" aria-pressed="true">3D</button><button id="m2" aria-pressed="false">2D</button></div><button id="tgFlow" aria-pressed="false">Show flow</button><button data-v="iso" aria-pressed="true">3D view</button><button data-v="front" aria-pressed="false">Front</button><button data-v="top" aria-pressed="false">Top</button><button data-v="back" aria-pressed="false">Back</button><button data-v="right" aria-pressed="false">Feed end</button><button data-v="burner" aria-pressed="false">Burner</button><a href="./?v=1224b" style="margin-left:6px;padding:6px 10px;border-radius:8px;background:#1f6feb;color:#fff;text-decoration:none;font-weight:600">With stack ⇄</a><a href="no-stack-no-burner.html?v=1224b" style="margin-left:6px;padding:6px 10px;border-radius:8px;background:#1f6feb;color:#fff;text-decoration:none;font-weight:600">Without burner ⇄</a>
+      <div class="seg" role="group" aria-label="3D or 2D" data-src="2d-no-stack.html?embed=1&amp;v=1224c"><button id="m3" aria-pressed="true">3D</button><button id="m2" aria-pressed="false">2D</button></div><button id="tgFlow" aria-pressed="false">Show flow</button><button data-v="iso" aria-pressed="true">3D view</button><button data-v="front" aria-pressed="false">Front</button><button data-v="top" aria-pressed="false">Top</button><button data-v="back" aria-pressed="false">Back</button><button data-v="right" aria-pressed="false">Feed end</button><button data-v="burner" aria-pressed="false">Burner</button><a href="./?v=1224c" style="margin-left:6px;padding:6px 10px;border-radius:8px;background:#1f6feb;color:#fff;text-decoration:none;font-weight:600">With stack ⇄</a><a href="no-stack-no-burner.html?v=1224c" style="margin-left:6px;padding:6px 10px;border-radius:8px;background:#1f6feb;color:#fff;text-decoration:none;font-weight:600">Without burner ⇄</a>
       <button id="tgAir" aria-pressed="true">Air tubes</button><button id="tgSpin" aria-pressed="true">Auto-rotate</button>
     </div>
     <div class="vw nominor nomj nolen nodim" id="v3d">
@@ -4038,13 +4045,16 @@ document.querySelectorAll('[data-v]').forEach(q=>q.addEventListener('click',()=>
 
 /* ---- on / off ---- */
 const two=(f,n)=>`<b class="fa" lang="fa">${f}</b><small>${n}</small>`;
-const LBL={'3D':'سه‌بعدی','2D':'دوبعدی','3D view':'نمای سه‌بعدی','Front':'روبه‌رو','Top':'از بالا','Back':'پشت','Feed end':'سمت ورودی گاز','Burner':'مشعل','Air tubes':'لوله‌های هوا','Auto-rotate':'چرخش خودکار','Without stack':'بدون دودکش','With stack':'با دودکش','Without burner':'بدون مشعل','With burner':'با مشعل'};
-document.querySelectorAll('.tools button,.tools a').forEach(q=>{const n=q.textContent.replace('\u21C4','').trim();if(LBL[n]){q.innerHTML=two(LBL[n],n);q.classList.add('bi');if(q.tagName==='A')q.removeAttribute('style')}});
+const LBL={'3D':'سه‌بعدی','2D':'دوبعدی','3D view':['کلی','All'],'Front':['روبه‌رو','Front'],'Top':['بالا','Top'],'Back':['پشت','Back'],'Feed end':['ورودی','Feed'],'Burner':['مشعل','Burner'],'Air tubes':['لوله هوا','Air tubes'],'Auto-rotate':['چرخش','Rotate'],'Without stack':'بدون دودکش','With stack':'با دودکش','Without burner':'بدون مشعل','With burner':'با مشعل'};
+document.querySelectorAll('.tools button,.tools a').forEach(q=>{const n=q.textContent.replace('\u21C4','').trim();if(LBL[n]){const l=LBL[n];q.innerHTML=Array.isArray(l)?two(l[0],l[1]):two(l,n.replace('Without','No'));q.classList.add('bi');if(q.tagName==='A')q.removeAttribute('style')}});
+/* tidy toolbar: what to show, from where, and options */
+{const bar=document.querySelector('.tools'),g=c=>{const e=document.createElement('div');e.className=c;return e},A=g('tg main'),V=g('tg views'),O=g('tg opts');
+ A.append(bar.querySelector('.seg'),document.getElementById('tgFlow'));V.append(...bar.querySelectorAll('[data-v]'));O.append(...bar.querySelectorAll('a'),document.getElementById('tgAir'),document.getElementById('tgSpin'));bar.append(A,V,O)}
 /* 3D or 2D in the same place; the 2D page loads only when first asked for */
 const sec=document.querySelector('.tools').parentNode,h1=document.querySelector('header h1')||document.querySelector('h1'),m3=document.getElementById('m3'),m2=document.getElementById('m2');let fr2=null;
 const links=h=>document.querySelectorAll('.tools a').forEach(q=>{q.href=q.getAttribute('href').split('#')[0]+h});
 const mode=d2=>{if(d2&&!fr2){fr2=document.createElement('iframe');fr2.id='v2';fr2.title='2D drawing';fr2.src=m2.parentNode.dataset.src;sec.querySelector('.tools').after(fr2)}
- sec.classList.toggle('m2d',d2);document.body.classList.toggle('is2d',d2);h1.textContent=h1.textContent.replace(/[23]D$/,d2?'2D':'3D');for(const q of h1.parentNode.children)if(/drag to rotate/.test(q.textContent))q.style.display=d2?'none':'';m3.setAttribute('aria-pressed',!d2);m2.setAttribute('aria-pressed',d2);links(d2?'#2d':on?'#flow':'')};
+ sec.classList.toggle('m2d',d2);document.body.classList.toggle('is2d',d2);h1.textContent=h1.textContent.replace(/[23]D$/,d2?'2D':'3D');for(const q of h1.parentNode.children)if(/drag to rotate/.test(q.textContent)){q.style.display=d2?'none':'';q.classList.add('hdrhint')}m3.setAttribute('aria-pressed',!d2);m2.setAttribute('aria-pressed',d2);links(d2?'#2d':on?'#flow':'')};
 const go=d2=>{mode(d2);try{history.replaceState(null,'',location.pathname+location.search+(d2?'#2d':on?'#flow':''))}catch(e){}};
 m2.onclick=()=>go(true);m3.onclick=()=>go(false);
 const btn=document.getElementById('tgFlow'),air=document.getElementById('tgAir');let on=false,airWas=true;
