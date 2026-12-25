@@ -66,7 +66,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--air);outline-offset
 .tools .bi,#tgFlow{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:auto;min-height:46px;padding:6px 13px;border-radius:9px;line-height:1.25;text-decoration:none}
 .tools .bi b,#tgFlow b,.fc b{display:block;font-weight:700;font-size:14.5px}.tools .bi small,#tgFlow small,.fc small{display:block;font-weight:500;font-size:12px;opacity:.75}
 .tools a.bi{background:#1f6feb;color:#fff}.tools a.bi small,#tgFlow small{opacity:.92}
-#to2d.bi{background:#6b2fd1}
+.tools .seg{display:inline-flex;border:2px solid #14212c;border-radius:11px;overflow:hidden;flex:none}.tools .seg button.bi{border:0;border-radius:0;min-height:44px;padding:4px 20px;background:var(--bg);color:var(--ink)}.tools .seg button.bi[aria-pressed=true]{background:#6b2fd1;color:#fff}.tools .seg b{font-size:16px}
+#v2{display:none;width:100%;height:max(560px,calc(100vh - 190px));border:0;border-radius:12px;background:#edf2f5}
+.m2d>*:not(.tools):not(#v2):not(style){display:none!important}.m2d>#v2{display:block}.m2d .tools>button{display:none!important}
+@media(max-width:759px){#v2{height:72vh;min-height:470px}}@media(max-height:500px){#v2{height:96vh;min-height:0}}
 #tgFlow{background:#0f7a3d;border-color:#0f7a3d;color:#fff;padding-inline:20px}#tgFlow b{font-size:16px}#tgFlow[aria-pressed=true]{background:#b3261e;border-color:#b3261e}
 .fsteps{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
 .fc{display:inline-flex;align-items:center;gap:8px;border-radius:12px;height:auto;padding:7px 14px;text-align:left;line-height:1.25;white-space:nowrap;flex:none}
@@ -95,7 +98,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--air);outline-offset
     
     
     <div class="tools" role="toolbar" aria-label="3D view">
-      <button id="tgFlow" aria-pressed="false">Show flow</button><a id="to2d" href="2d-no-burner.html" target="_blank" rel="noopener">2D view</a><button data-v="iso" aria-pressed="true">3D view</button><button data-v="front" aria-pressed="false">Front</button><button data-v="top" aria-pressed="false">Top</button><button data-v="back" aria-pressed="false">Back</button><button data-v="right" aria-pressed="false">Feed end</button><a href="no-stack-no-burner-no-pics.html" style="margin-left:6px;padding:6px 10px;border-radius:8px;background:#1f6feb;color:#fff;text-decoration:none;font-weight:600">Without stack ⇄</a><a href="stack-burner-no-pics.html" style="margin-left:6px;padding:6px 10px;border-radius:8px;background:#1f6feb;color:#fff;text-decoration:none;font-weight:600">With burner ⇄</a>
+      <div class="seg" role="group" aria-label="3D or 2D" data-src="2d-no-burner.html?embed=1&amp;v=1224b"><button id="m3" aria-pressed="true">3D</button><button id="m2" aria-pressed="false">2D</button></div><button id="tgFlow" aria-pressed="false">Show flow</button><button data-v="iso" aria-pressed="true">3D view</button><button data-v="front" aria-pressed="false">Front</button><button data-v="top" aria-pressed="false">Top</button><button data-v="back" aria-pressed="false">Back</button><button data-v="right" aria-pressed="false">Feed end</button><a href="no-stack-no-burner-no-pics.html?v=1224b" style="margin-left:6px;padding:6px 10px;border-radius:8px;background:#1f6feb;color:#fff;text-decoration:none;font-weight:600">Without stack ⇄</a><a href="stack-burner-no-pics.html?v=1224b" style="margin-left:6px;padding:6px 10px;border-radius:8px;background:#1f6feb;color:#fff;text-decoration:none;font-weight:600">With burner ⇄</a>
       <button id="tgAir" aria-pressed="true">Air tubes</button><button id="tgSpin" aria-pressed="true">Auto-rotate</button>
     </div>
     <div class="vw nominor nomj nolen nodim" id="v3d">
@@ -4034,11 +4037,18 @@ document.querySelectorAll('[data-v]').forEach(q=>q.addEventListener('click',()=>
 
 /* ---- on / off ---- */
 const two=(f,n)=>`<b class="fa" lang="fa">${f}</b><small>${n}</small>`;
-const LBL={'2D view':'نمای دوبعدی','3D view':'نمای سه‌بعدی','Front':'روبه‌رو','Top':'از بالا','Back':'پشت','Feed end':'سمت ورودی گاز','Burner':'مشعل','Air tubes':'لوله‌های هوا','Auto-rotate':'چرخش خودکار','Without stack':'بدون دودکش','With stack':'با دودکش','Without burner':'بدون مشعل','With burner':'با مشعل'};
+const LBL={'3D':'سه‌بعدی','2D':'دوبعدی','3D view':'نمای سه‌بعدی','Front':'روبه‌رو','Top':'از بالا','Back':'پشت','Feed end':'سمت ورودی گاز','Burner':'مشعل','Air tubes':'لوله‌های هوا','Auto-rotate':'چرخش خودکار','Without stack':'بدون دودکش','With stack':'با دودکش','Without burner':'بدون مشعل','With burner':'با مشعل'};
 document.querySelectorAll('.tools button,.tools a').forEach(q=>{const n=q.textContent.replace('\u21C4','').trim();if(LBL[n]){q.innerHTML=two(LBL[n],n);q.classList.add('bi');if(q.tagName==='A')q.removeAttribute('style')}});
+/* 3D or 2D in the same place; the 2D page loads only when first asked for */
+const sec=document.querySelector('.tools').parentNode,h1=document.querySelector('header h1')||document.querySelector('h1'),m3=document.getElementById('m3'),m2=document.getElementById('m2');let fr2=null;
+const links=h=>document.querySelectorAll('.tools a').forEach(q=>{q.href=q.getAttribute('href').split('#')[0]+h});
+const mode=d2=>{if(d2&&!fr2){fr2=document.createElement('iframe');fr2.id='v2';fr2.title='2D drawing';fr2.src=m2.parentNode.dataset.src;sec.querySelector('.tools').after(fr2)}
+ sec.classList.toggle('m2d',d2);document.body.classList.toggle('is2d',d2);h1.textContent=h1.textContent.replace(/[23]D$/,d2?'2D':'3D');for(const q of h1.parentNode.children)if(/drag to rotate/.test(q.textContent))q.style.display=d2?'none':'';m3.setAttribute('aria-pressed',!d2);m2.setAttribute('aria-pressed',d2);links(d2?'#2d':on?'#flow':'')};
+const go=d2=>{mode(d2);try{history.replaceState(null,'',location.pathname+location.search+(d2?'#2d':on?'#flow':''))}catch(e){}};
+m2.onclick=()=>go(true);m3.onclick=()=>go(false);
 const btn=document.getElementById('tgFlow'),air=document.getElementById('tgAir');let on=false,airWas=true;
 const set=v=>{on=v;all.visible=v;shell(v);wrap.classList.toggle('noflow',!v);for(const q of [key,grid,info,stat])q.style.display=v?'':'none';btn.setAttribute('aria-pressed',v);btn.innerHTML=v?two('بدون جریان','Hide flow'):two('نمایش جریان','Show flow');
- document.querySelectorAll('.tools a:not(#to2d)').forEach(q=>{q.href=q.getAttribute('href').split('#')[0]+(v?'#flow':'')});
+ if(!sec.classList.contains('m2d'))links(v?'#flow':'');
  const cur=air.getAttribute('aria-pressed')==='true';if(v){airWas=cur;if(cur)air.click()}else if(airWas&&!cur)air.click()};
 btn.onclick=()=>{set(!on);try{history.replaceState(null,'',location.pathname+location.search+(on?'#flow':''))}catch(e){}};
 const HALF=16;let shown=-1,faint=false;
@@ -4052,7 +4062,7 @@ window.__flowTick=(ms,selected)=>{if(!on)return;const t=still?6:(window.__flowT?
  lvl(tank['TK-101'],.12+.26*fr(t/120));lvl(sump,.06+.01*Math.sin(t*.8));lvl(sump3,.1+.02*Math.sin(t*.9));lvl(sump2,.08+.015*Math.sin(t*1.1));
  const f=!!selected;if(f!==faint){faint=f;for(const k in fluid){const m=fluid[k].m;m.transparent=f;m.opacity=f?.18:1;m.depthWrite=!f;m.needsUpdate=true}}
  if(goal){const q=still?1:.085;cam.position.lerp(goal.p,q);ctl.target.lerp(goal.t,q);if(cam.position.distanceTo(goal.p)<.01)goal=null}};
-set(location.hash==='#flow');window.addEventListener('hashchange',()=>set(location.hash==='#flow'));window.__flow={set,pick,ST};
+set(location.hash==='#flow');mode(location.hash==='#2d');window.addEventListener('hashchange',()=>{const h=location.hash;mode(h==='#2d');if(h!=='#2d')set(h==='#flow')});window.__flow={set,pick,ST};
 })();
 </script>
 </body>
